@@ -1,15 +1,14 @@
-type User = {
-    username : string ,
-    email : string
+type Obj  = {
+    name : string
+    family : string
+    age : number 
+    isStudent : boolean
 }
-type account ={
-    balance : number,
-    isActive : boolean
-}
-const Account : User & account = {
- balance : 1,
- isActive : true,
- email : "",
- username : ''
+type Obj1 = Record<keyof Obj, number | string | boolean>
 
+const obj2 : Obj1 = {
+age : 1,
+family : "jafari",
+isStudent : false,
+name:"amin"
 }
