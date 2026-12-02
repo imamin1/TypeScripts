@@ -1,20 +1,22 @@
+import { getOnePostService } from "./service"
+import type { postListItemType } from "./type";
 
-import { getPostService } from "./service.js";
+
 
 const getdata = async () => {
     try {
-        const res = await getPostService();
+        const res = await getOnePostService(1);
 
         if (!res.ok) {
             throw new Error("Request failed");
         }
 
-        const posts = await res.json();
+        const posts : postListItemType = await res.json();
 
         const root = document.getElementById("root");
 
         if (root) {
-            root.innerHTML = posts[0].title;
+            root.innerHTML = posts.title;
         }
 
     } catch (error) {
