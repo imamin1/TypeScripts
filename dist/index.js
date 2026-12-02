@@ -1,24 +1,19 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const checkGrade = (grade) => {
-    if (grade > 100 || grade < 0) {
-        return "Invalid Score";
+import { getPostService } from "./service.js";
+const getdata = async () => {
+    try {
+        const res = await getPostService();
+        if (!res.ok) {
+            throw new Error("Request failed");
+        }
+        const posts = await res.json();
+        const root = document.getElementById("root");
+        if (root) {
+            root.innerHTML = posts[0].title;
+        }
     }
-    else if (grade >= 90) {
-        return "A";
-    }
-    else if (grade >= 80) {
-        return "B";
-    }
-    else if (grade >= 70) {
-        return "C";
-    }
-    else if (grade >= 60) {
-        return "D";
-    }
-    else {
-        return "F";
+    catch (error) {
+        console.error(error);
     }
 };
-checkGrade(85);
+setTimeout(getdata, 3000);
 //# sourceMappingURL=index.js.map
